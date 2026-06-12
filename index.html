@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sohan Kamble — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0F;
+  --bg2:#0F0F1A;
+  --card:#13131F;
+  --card2:#1A1A2E;
+  --mint:#00FFB2;
+  --violet:#7B61FF;
+  --text:#E2E8F0;
+  --muted:#8892A4;
+  --border:#1E2235;
+  --font-head:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--mint);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.875rem;font-family:var(--font-head);font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--mint)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,#1E2235 1px,transparent 1px);background-size:32px 32px;opacity:0.5;pointer-events:none}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(ellipse,rgba(0,255,178,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:780px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:0.8rem;color:var(--mint);letter-spacing:0.12em;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--mint)}
+h1{font-family:var(--font-head);font-size:clamp(2.8rem,6vw,4.8rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.2rem}
+h1 span{color:var(--mint)}
+.typewriter-wrap{display:flex;align-items:center;gap:4px;margin-bottom:1.8rem;height:2rem}
+.typewriter-label{font-family:var(--font-mono);font-size:1rem;color:var(--violet)}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--mint);animation:blink 0.9s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{color:var(--muted);font-size:1.05rem;max-width:560px;margin-bottom:2.4rem;line-height:1.8}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--mint);color:#0A0A0F;font-family:var(--font-head);font-weight:700;font-size:0.9rem;padding:12px 28px;border-radius:8px;text-decoration:none;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 0 24px rgba(0,255,178,0.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(0,255,178,0.4)}
+.btn-secondary{border:1px solid var(--border);color:var(--text);font-family:var(--font-head);font-weight:500;font-size:0.9rem;padding:12px 28px;border-radius:8px;text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.btn-secondary:hover{border-color:var(--mint);color:var(--mint)}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-val{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--mint)}
+.stat-label{font-size:0.8rem;color:var(--muted);margin-top:2px}
+
+/* SECTIONS */
+section{padding:90px 5%}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-label{font-family:var(--font-mono);font-size:0.75rem;color:var(--mint);letter-spacing:0.14em;margin-bottom:0.6rem}
+.section-title{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:3rem}
+.section-title span{color:var(--mint)}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;font-size:0.975rem}
+.about-text p strong{color:var(--text)}
+.about-highlights{display:flex;flex-direction:column;gap:1rem}
+.highlight-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1rem}
+.hl-icon{width:36px;height:36px;border-radius:8px;background:rgba(0,255,178,0.1);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.hl-title{font-family:var(--font-head);font-weight:600;font-size:0.9rem;color:var(--text);margin-bottom:2px}
+.hl-sub{font-size:0.8rem;color:var(--muted)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;position:relative;overflow:hidden;transition:border-color 0.2s}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mint);border-radius:0 2px 2px 0;opacity:0;transition:opacity 0.2s}
+.exp-card:hover{border-color:rgba(0,255,178,0.25)}
+.exp-card:hover::before{opacity:1}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem}
+.exp-title{font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--text)}
+.exp-company{font-family:var(--font-head);font-weight:500;font-size:0.9rem;color:var(--mint);margin-top:2px}
+.exp-meta{text-align:right}
+.exp-date{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);background:var(--card2);padding:4px 12px;border-radius:20px;display:inline-block}
+.exp-loc{font-size:0.78rem;color:var(--muted);margin-top:4px;text-align:right}
+.exp-bullets{list-style:none;margin-top:0.8rem}
+.exp-bullets li{color:var(--muted);font-size:0.9rem;line-height:1.7;padding-left:1.2rem;position:relative;margin-bottom:0.5rem}
+.exp-bullets li::before{content:'▹';position:absolute;left:0;color:var(--mint);font-size:0.8rem;top:3px}
+.exp-bullets li strong{color:var(--text)}
+
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;transition:border-color 0.2s,transform 0.2s}
+.proj-card:hover{border-color:rgba(123,97,255,0.4);transform:translateY(-3px)}
+.proj-tag{font-family:var(--font-mono);font-size:0.7rem;color:var(--violet);letter-spacing:0.1em;margin-bottom:0.8rem}
+.proj-name{font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--text);margin-bottom:0.7rem}
+.proj-desc{color:var(--muted);font-size:0.875rem;line-height:1.75;flex:1;margin-bottom:1.2rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
+.stack-tag{font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);background:var(--card2);border:1px solid var(--border);padding:3px 10px;border-radius:4px}
+.proj-links{display:flex;gap:1rem}
+.proj-link{font-family:var(--font-head);font-size:0.8rem;color:var(--mint);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:4px;transition:opacity 0.2s}
+.proj-link:hover{opacity:0.7}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem}
+.skill-group-title{font-family:var(--font-head);font-weight:700;font-size:0.9rem;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.skill-group-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.skill-tag{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);background:var(--card2);border:1px solid var(--border);padding:4px 10px;border-radius:5px;transition:color 0.2s,border-color 0.2s}
+.skill-tag:hover{color:var(--mint);border-color:rgba(0,255,178,0.3)}
+
+/* AWARDS */
+#awards{background:var(--bg2)}
+.awards-list{display:flex;flex-direction:column;gap:1rem}
+.award-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.8rem;display:flex;align-items:flex-start;gap:1.2rem;transition:border-color 0.2s}
+.award-card:hover{border-color:rgba(0,255,178,0.25)}
+.award-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.award-title{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--text);margin-bottom:4px}
+.award-desc{color:var(--muted);font-size:0.875rem;line-height:1.7}
+
+/* CONTACT */
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3.5rem;text-align:center;max-width:640px;margin:0 auto;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,255,178,0.06) 0%,transparent 60%);pointer-events:none}
+.contact-box h3{font-family:var(--font-head);font-size:1.6rem;font-weight:700;margin-bottom:0.8rem}
+.contact-box p{color:var(--muted);margin-bottom:2rem;font-size:0.95rem}
+.contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-family:var(--font-head);font-weight:500;font-size:0.9rem;background:var(--card2);border:1px solid var(--border);padding:12px 22px;border-radius:10px;transition:border-color 0.2s,color 0.2s}
+.contact-link:hover{border-color:var(--mint);color:var(--mint)}
+.contact-link svg{width:18px;height:18px;flex-shrink:0}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 5%;text-align:center;color:var(--muted);font-size:0.82rem;font-family:var(--font-mono)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .hero-stats{gap:2rem}
+  .nav-links{display:none}
+  .contact-links{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SK.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Based in Pune, India</div>
+    <h1>Sohan<br><span>Kamble</span></h1>
+    <div class="typewriter-wrap">
+      <span class="typewriter-label" id="typewriter"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">Building production-grade Generative AI, LLM, and Agentic AI systems that turn complex data into decisions. From RAG architectures to Responsible AI governance — end to end.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#projects" class="btn-secondary">View projects</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">3+</div><div class="stat-label">Years building AI systems</div></div>
+      <div><div class="stat-val">4</div><div class="stat-label">Industry roles</div></div>
+      <div><div class="stat-val">50%</div><div class="stat-label">Avg. efficiency gains delivered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">// about me</div>
+    <h2 class="section-title reveal">Who I <span>Am</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm an AI Engineer passionate about transforming raw data into intelligent, production-ready systems. My work spans <strong>Generative AI, RAG architectures, MLOps, and Responsible AI governance</strong> — built and deployed in real-world environments including safety-critical automotive systems, industrial IoT, and international research labs.</p>
+        <p>I completed my B.Tech in Electronics and Telecommunication Engineering from <strong>Vishwakarma Institute of Technology, Pune</strong> (CGPA 8.4), and have since worked across India and Canada — at ARAI, Forbes Marshall, and École Polytechnique de Montréal through the prestigious <strong>Mitacs Globalink Fellowship</strong>.</p>
+        <p>I believe great AI isn't just accurate — it's transparent, fair, and trustworthy. That's why I build with <strong>bias detection, explainability, and safety guardrails</strong> baked in from the start.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-card">
+          <div class="hl-icon">🤖</div>
+          <div><div class="hl-title">Generative AI & LLMs</div><div class="hl-sub">RAG, prompt engineering, LLMOps, hallucination mitigation</div></div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">☁️</div>
+          <div><div class="hl-title">Cloud-Native MLOps</div><div class="hl-sub">Azure · AWS · Databricks · Docker · Kubernetes</div></div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">🛡️</div>
+          <div><div class="hl-title">Responsible AI</div><div class="hl-sub">Bias detection, explainability dashboards, safety guardrails</div></div>
+        </div>
+        <div class="highlight-card">
+          <div class="hl-icon">🌍</div>
+          <div><div class="hl-title">International Research</div><div class="hl-sub">Mitacs Globalink Fellow — École Polytechnique, Canada</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label reveal">// work history</div>
+    <h2 class="section-title reveal">Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">AI Engineer</div>
+            <div class="exp-company">Automotive Research Association of India (ARAI)</div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-date">Nov 2025 – Present</div>
+            <div class="exp-loc">Pune, India</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Designed and deployed <strong>production AI/ML pipelines</strong> for ADAS perception using CNN-based deep learning, achieving <strong>40–45% improvement</strong> in object detection accuracy across safety-critical automotive datasets.</li>
+          <li>Implemented <strong>MLOps best practices</strong> — model versioning with Git, Dockerized deployments, real-time inference monitoring with drift detection, reducing training iteration time by <strong>35%</strong>.</li>
+          <li>Integrated <strong>Responsible AI</strong> practices including bias detection, output safety guardrails, and explainability dashboards ensuring compliance with data ethics standards.</li>
+          <li>Integrated AI capabilities with <strong>REST APIs and cloud services</strong> for real-time data ingestion and low-latency inference under safety-critical constraints.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">AI & Data Automation Engineer</div>
+            <div class="exp-company">Forbes Marshall</div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-date">Oct 2024 – Jul 2025</div>
+            <div class="exp-loc">Pune, India</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Designed a <strong>Generative AI-powered analytics platform</strong> with real-time dashboards and LLM-assisted anomaly detection, reducing report generation time by <strong>40%</strong>.</li>
+          <li>Engineered a high-throughput <strong>cloud-native API</strong> processing PLC-generated IoT data into MySQL, ensuring <strong>100% structured data availability</strong> for downstream AI workflows.</li>
+          <li>Built an AI automation pipeline integrating <strong>computer vision, thermal imaging, and ML classification</strong>, cutting manual inspection time by <strong>60%</strong>.</li>
+          <li>Developed and maintained <strong>ETL data pipelines</strong> feeding Power BI and Tableau dashboards for stakeholder reporting.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Generative AI Research Intern</div>
+            <div class="exp-company">École Polytechnique de Montréal (Mitacs Globalink)</div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-date">Jun 2024 – Aug 2024</div>
+            <div class="exp-loc">Quebec, Canada</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Architected a <strong>Generative AI application</strong> using LLMs (LLaMA, GPT) and advanced prompt engineering to generate dynamic UI/UX design layouts, reducing prototyping time by <strong>50%</strong>.</li>
+          <li>Implemented <strong>RAG pipelines with Pinecone</strong> vector search to ground LLM outputs in domain knowledge, significantly reducing hallucinations.</li>
+          <li>Applied <strong>LLMOps practices</strong> including prompt versioning and output evaluation frameworks for reliable Generative AI deployment.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Research Intern</div>
+            <div class="exp-company">IIT Kanpur</div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-date">Aug 2023 – Sep 2023</div>
+            <div class="exp-loc">Remote</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Conducted data-driven skills-gap analysis on <strong>500+ students and 220 faculty members</strong> using Python (Pandas, NumPy), achieving <strong>95% response validity</strong>.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label reveal">// featured work</div>
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-tag">GENERATIVE AI · RAG · LLMOPS</div>
+        <div class="proj-name">DocSimplify AI</div>
+        <p class="proj-desc">Production LLM platform leveraging RAG architecture and Pinecone vector search to simplify PDFs, DOCs, and images for 10,000+ users. Dockerized microservices with Kubernetes orchestration achieving 99.9% uptime and 40% latency reduction.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">LLaMA</span><span class="stack-tag">GPT</span><span class="stack-tag">RAG</span><span class="stack-tag">Pinecone</span><span class="stack-tag">Redis</span><span class="stack-tag">Docker</span><span class="stack-tag">Kubernetes</span><span class="stack-tag">Next.js</span>
+        </div>
+        <div class="proj-links">
+          <a href="http://github.com/Sohan-Kamble/EasyRead" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-tag">EDGE AI · ML INFERENCE · WEARABLES</div>
+        <div class="proj-name">Emotion Tracker Wristband</div>
+        <p class="proj-desc">Real-time edge-AI wearable performing multi-sensor fusion (EDA, heart rate, temperature) with SVM classification achieving 94% accuracy. Optimized inference pipeline reducing false positives by 20% through feature engineering and hyperparameter tuning.</p>
+        <div class="proj-stack">
+          <span class="stack-tag">Python</span><span class="stack-tag">Scikit-learn</span><span class="stack-tag">SVM</span><span class="stack-tag">Sensor Fusion</span><span class="stack-tag">Edge ML</span>
+        </div>
+        <div class="proj-links">
+          <a href="http://emotion-tracker-wristband-app-chi.vercel.app" class="proj-link" target="_blank">↗ Live Demo</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label reveal">// technical expertise</div>
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Generative AI & LLMs</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Generative AI</span><span class="skill-tag">LLMs</span><span class="skill-tag">RAG Architecture</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">Agentic AI</span><span class="skill-tag">LangChain</span><span class="skill-tag">Hallucination Mitigation</span><span class="skill-tag">Responsible AI</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">ML & Deep Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">TensorFlow</span><span class="skill-tag">PyTorch</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">CNN</span><span class="skill-tag">Object Detection</span><span class="skill-tag">Computer Vision</span><span class="skill-tag">MLOps</span><span class="skill-tag">LLMOps</span><span class="skill-tag">Model Training</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Cloud & Infrastructure</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure</span><span class="skill-tag">AWS</span><span class="skill-tag">Databricks</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Languages & Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">PL/SQL</span><span class="skill-tag">Java</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">ETL Pipelines</span><span class="skill-tag">MySQL</span><span class="skill-tag">Oracle</span><span class="skill-tag">MSSQL</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Analytics & Visualization</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">OpenCV</span><span class="skill-tag">Git/GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="section-label reveal">// recognition</div>
+    <h2 class="section-title reveal">Awards</h2>
+    <div class="awards-list">
+      <div class="award-card reveal">
+        <div class="award-icon">⭐</div>
+        <div>
+          <div class="award-title">FM Star Award — Forbes Marshall</div>
+          <div class="award-desc">Recognized for excellence in AI/software delivery and process automation. Top engineering award for outstanding contributions to operational efficiency and intelligent systems delivery.</div>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🌍</div>
+        <div>
+          <div class="award-title">Mitacs Globalink Research Fellowship</div>
+          <div class="award-desc">Highly competitive international research grant awarded to top engineering students globally. Selected to conduct Generative AI research at École Polytechnique de Montréal, Canada — one of the world's leading engineering universities.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal" style="text-align:center">// let's connect</div>
+    <h2 class="section-title reveal" style="text-align:center;margin-bottom:2rem">Get In <span>Touch</span></h2>
+    <div class="contact-box reveal">
+      <h3>Open to opportunities</h3>
+      <p>Whether it's a full-time AI engineering role, research collaboration, or just a conversation about Generative AI — I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a href="mailto:sohan.kamble24@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Email
+        </a>
+        <a href="http://www.linkedin.com/in/sohan-kamble-4a3a48318" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="http://github.com/Sohan-Kamble" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by Sohan Kamble · sohan.kamble24@gmail.com</p>
+</footer>
+
+<script>
+// Typewriter
+const roles = ['AI Engineer', 'Generative AI Builder', 'MLOps Practitioner', 'RAG Architect', 'LLM Engineer'];
+let ri = 0, ci = 0, deleting = false;
+const el = document.getElementById('typewriter');
+function type() {
+  const word = roles[ri];
+  if (!deleting) {
+    el.textContent = word.slice(0, ++ci);
+    if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = word.slice(0, --ci);
+    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(type, 300); return; }
+  }
+  setTimeout(type, deleting ? 45 : 80);
+}
+type();
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
